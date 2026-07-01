@@ -1,51 +1,73 @@
 <template>
-  <div style="padding: 2rem; max-width: 600px; margin: 0 auto;">
-    <h1>Créer un événement</h1>
-    <form @submit.prevent="handleSubmit">
-      <div style="margin-bottom: 1rem;">
-        <label>Titre</label><br>
-        <input v-model="form.titre" type="text" placeholder="Titre de l'événement" required style="width: 100%; padding: 8px;"/>
-      </div>
-      <div style="margin-bottom: 1rem;">
-        <label>Description</label><br>
-        <textarea v-model="form.description" placeholder="Description" style="width: 100%; padding: 8px; height: 100px;"></textarea>
-      </div>
-      <div style="margin-bottom: 1rem;">
-        <label>Catégorie</label><br>
-        <select v-model="form.categorie_id" required style="width: 100%; padding: 8px;">
-          <option value="">Choisir une catégorie</option>
-          <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.libelle }}</option>
-        </select>
-      </div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+  <div class="min-h-screen bg-gray-50 px-4 py-10">
+    <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-sm p-8 border border-gray-100">
+      <h1 class="text-3xl font-bold text-gray-900 mb-6">Créer un événement</h1>
+
+      <form @submit.prevent="handleSubmit" class="space-y-5">
         <div>
-          <label>Date début</label><br>
-          <input v-model="form.date_debut" type="datetime-local" required style="width: 100%; padding: 8px;"/>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Titre</label>
+          <input v-model="form.titre" type="text" required
+                 class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition"
+                 placeholder="Titre de l'événement" />
         </div>
+
         <div>
-          <label>Date fin</label><br>
-          <input v-model="form.date_fin" type="datetime-local" required style="width: 100%; padding: 8px;"/>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+          <textarea v-model="form.description" rows="4"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition"
+                    placeholder="Description de l'événement"></textarea>
         </div>
-      </div>
-      <div style="margin-bottom: 1rem;">
-        <label>Lieu</label><br>
-        <input v-model="form.lieu" type="text" placeholder="Lieu de l'événement" required style="width: 100%; padding: 8px;"/>
-      </div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+
         <div>
-          <label>Capacité</label><br>
-          <input v-model="form.capacite" type="number" min="1" required style="width: 100%; padding: 8px;"/>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Catégorie</label>
+          <select v-model="form.categorie_id" required
+                  class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
+            <option value="">Choisir une catégorie</option>
+            <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.libelle }}</option>
+          </select>
         </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Date début</label>
+            <input v-model="form.date_debut" type="datetime-local" required
+                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Date fin</label>
+            <input v-model="form.date_fin" type="datetime-local" required
+                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition" />
+          </div>
+        </div>
+
         <div>
-          <label>Prix billet (FCFA)</label><br>
-          <input v-model="form.prix_billet" type="number" min="0" required style="width: 100%; padding: 8px;"/>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Lieu</label>
+          <input v-model="form.lieu" type="text" required
+                 class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition"
+                 placeholder="Lieu de l'événement" />
         </div>
-      </div>
-      <p v-if="message" style="color: red;">{{ message }}</p>
-      <button type="submit" style="padding: 10px 2rem; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer;">
-        Créer l'événement
-      </button>
-    </form>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Capacité</label>
+            <input v-model="form.capacite" type="number" min="1" required
+                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Prix billet (FCFA)</label>
+            <input v-model="form.prix_billet" type="number" min="0" required
+                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition" />
+          </div>
+        </div>
+
+        <p v-if="message" class="text-sm text-red-600">{{ message }}</p>
+
+        <button type="submit"
+                class="w-full py-3 bg-orange-600 text-white rounded-lg font-medium hover:bg-orange-700 transition">
+          Créer l'événement
+        </button>
+      </form>
+    </div>
   </div>
 </template>
 
@@ -62,14 +84,9 @@ const categories = ref([])
 const message = ref('')
 
 const form = ref({
-  titre: '',
-  description: '',
-  categorie_id: '',
-  date_debut: '',
-  date_fin: '',
-  lieu: '',
-  capacite: '',
-  prix_billet: 0,
+  titre: '', description: '', categorie_id: '',
+  date_debut: '', date_fin: '', lieu: '',
+  capacite: '', prix_billet: 0,
 })
 
 onMounted(async () => {
